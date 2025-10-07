@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <ul class="parent">
+      <li>
+        <button class="btn">click0</button>
+      </li>
+      <li>
+        <button class="btn">Click1</button>
+      </li>
+      <li>
+        <button class="btn">Click2</button>
+      </li>
+      <li>
+        <button class="btn">Click3</button>
+      </li>
+    </ul>
+  </body>
+  <script>
+    document.querySelector(".parent").addEventListener("click",(e)=>{
+    //  console.log(e.tagname)
+    alert(e.target.textContent)
+    })
+  </script>
+</html>

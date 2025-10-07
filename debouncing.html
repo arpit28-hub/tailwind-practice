@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    name:<input type="text" id="inp">
+
+    <script>
+        function debounce(func, delay) {
+            let timeout;
+            return function(...args) {
+                alert(args[0].target.value)
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            }
+        }
+
+        const debounceLog = debounce((e) => {
+           console.log(e.target.value);
+        }, 1000);
+
+        document.querySelector('#inp').addEventListener('input', debounceLog);
+    </script>
+</body>
+</html>
