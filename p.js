@@ -1,15 +1,25 @@
-let arr = [7, 10, 13, 6, 7, 10];
-let min = Infinity;
-let total_profit = 0;
-let profit = 0;
-for (let i = 0; i < arr.length; i++) {
-  if (arr[i] < min) {
-    min = arr[i];
-    total_profit = total_profit + profit;
-    profit = 0;
+let nums = [1,1,1,1,0,0,0,1,1];
+let k = 1;
+
+let l = 0;           // left pointer
+let zeroCount = 0;   // how many zeros inside window
+let maxlen = 0;
+
+for (let r = 0; r < nums.length; r++) {
+  if (nums[r] === 0) {
+    zeroCount++;
   }
-  if (arr[i] - min > profit) {
-    profit = arr[i] - min;
+
+  // if we have more than k zeros, shrink window
+  while (zeroCount > k) {
+    if (nums[l] === 0) {
+      zeroCount--;
+    }
+    l++; // move left
   }
+
+  // window length = r - l + 1
+  maxlen = Math.max(maxlen, r - l + 1);
 }
-console.log(total_profit + profit);
+
+console.log(maxlen);

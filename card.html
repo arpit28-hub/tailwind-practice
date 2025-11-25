@@ -4,31 +4,43 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body>
-    <div class="h-100vh">
-      <div
-        class="flex flex-col border border-4 p-3 w-[31.25rem] mx-auto my-auto"
-      >
-        <div>
-          <img
-            src="https://picsum.photos/200/150"
-            class="h-48 w-full object-cover md:h-full md:w-48"
-            alt=""
-          />
-        </div>
-        <div>
-          <div>Lorem, ipsum.</div>
-          <div class="text-2xl">Lorem ipsum dolor sit.</div>
-          <div>
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Non
-            temporibus quos perspiciatis, similique totam dolor quisquam ipsum,
-            quia dicta aliquam, qui eos. Explicabo asperiores praesentium,
-            aliquid ipsam eveniet ipsa porro!
-          </div>
-        </div>
-      </div>
+    <p id="text">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquid,
+      repudiandae.
+    </p>
+    <div id="btn">
+      <button id="size12">12</button>
+      <button id="size16">16</button>
+      <button id="size20">20</button>
     </div>
   </body>
+  <script>
+    function setFontSize() {
+      return (size) => {
+        document.querySelector("#text").style.fontSize = `${size}px`;
+      };
+    }
+
+    const setFontSize12 = setFontSize();
+    const setFontSize16 = setFontSize();
+    const setFontSize20 = setFontSize();
+
+    document.querySelector("#btn").addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") {
+        if (e.target.id === "size12") {
+          setFontSize12(12);
+        } else if (e.target.id === "size16") {
+          setFontSize16(16);
+        } else if (e.target.id === "size20") {
+          setFontSize20(20);
+        }
+      }
+    });
+
+    document.querySelector("#size12").onclick = setFontSize12;
+    document.querySelector("#size16").onclick = setFontSize16;
+    document.querySelector("#size20").onclick = setFontSize20;
+  </script>
 </html>
